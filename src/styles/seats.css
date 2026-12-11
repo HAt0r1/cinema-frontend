@@ -1,0 +1,323 @@
+.seats-page {
+    padding: 48px 0 72px;
+}
+
+.seats-page__back {
+    display: inline-flex;
+
+    margin-bottom: 28px;
+
+    color: #9d9d9d;
+    font-size: 14px;
+
+    transition: color 0.2s ease;
+}
+
+.seats-page__back:hover {
+    color: #ffffff;
+}
+
+.seats-page__heading {
+    margin-bottom: 36px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.seats-page__heading h1 {
+    margin: 4px 0 0;
+
+    font-size: 42px;
+    line-height: 1.1;
+}
+
+.seats-page__eyebrow {
+    margin: 0;
+
+    color: #e50914;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.seats-page__showtime {
+    margin: 0;
+    color: #8f8f8f;
+}
+
+.cinema-hall {
+    padding: 36px;
+
+    background: #181818;
+    border: 1px solid #242424;
+    border-radius: 16px;
+}
+
+.cinema-screen {
+    position: relative;
+
+    width: min(700px, 90%);
+    height: 14px;
+
+    margin: 0 auto 52px;
+
+    background: #d9d9d9;
+    border-radius: 50% 50% 0 0;
+
+    box-shadow:
+            0 -3px 20px rgba(255, 255, 255, 0.15),
+            0 10px 35px rgba(255, 255, 255, 0.08);
+}
+
+.cinema-screen span {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #777777;
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+}
+
+.seat-legend {
+    margin-bottom: 34px;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.seat-legend__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #a7a7a7;
+    font-size: 13px;
+}
+
+.seat-example {
+    width: 18px;
+    height: 18px;
+
+    border-radius: 5px;
+}
+
+.seat-example--available {
+    background: #2b2b2b;
+    border: 1px solid #444444;
+}
+
+.seat-example--selected {
+    background: #e50914;
+    border: 1px solid #e50914;
+}
+
+.seat-example--booked {
+    background: #555555;
+    opacity: 0.45;
+}
+
+.seat-map {
+    display: grid;
+    gap: 16px;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.seat-row__label {
+    width: 22px;
+
+    color: #777777;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-align: center;
+}
+
+.seat-row__seats {
+    display: flex;
+    gap: 10px;
+}
+
+.seat {
+    width: 42px;
+    height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+    border: 1px solid transparent;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+            background 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.2s ease;
+}
+
+.seat--available {
+    background: #252525;
+    border-color: #3a3a3a;
+}
+
+.seat--available:hover {
+    background: #343434;
+    border-color: #555555;
+
+    transform: translateY(-2px);
+}
+
+.seat--selected {
+    background: #e50914;
+    border-color: #e50914;
+
+    transform: translateY(-2px);
+}
+
+.seat--booked {
+    background: #555555;
+
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.seat-summary {
+    margin-top: 24px;
+    padding: 20px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    background: #181818;
+    border: 1px solid #242424;
+    border-radius: 12px;
+}
+
+.seat-summary__label {
+    margin: 0 0 4px;
+
+    color: #858585;
+    font-size: 13px;
+}
+
+.seat-summary__value {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.seat-summary__button {
+    min-width: 150px;
+    min-height: 44px;
+
+    padding: 10px 22px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: #e50914;
+    color: #ffffff;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+            background 0.2s ease,
+            opacity 0.2s ease,
+            transform 0.2s ease;
+}
+
+.seat-summary__button:hover:not(:disabled) {
+    background: #f21b25;
+    transform: translateY(-1px);
+}
+
+.seat-summary__button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+    .cinema-hall {
+        padding: 28px 18px;
+        overflow-x: auto;
+    }
+
+    .seat-map {
+        min-width: 560px;
+    }
+
+    .seats-page__heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .seats-page {
+        padding-top: 32px;
+    }
+
+    .seats-page__heading h1 {
+        font-size: 34px;
+    }
+
+    .seat-summary {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .seat-summary__button {
+        width: 100%;
+    }
+}
+
+.seat-message {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.seat-message--error {
+    background: rgba(255, 70, 70, 0.1);
+    border: 1px solid rgba(255, 70, 70, 0.2);
+
+    color: #ff7777;
+}
+
+.seat-message--success {
+    background: rgba(65, 190, 110, 0.1);
+    border: 1px solid rgba(65, 190, 110, 0.2);
+
+    color: #70d596;
+}
